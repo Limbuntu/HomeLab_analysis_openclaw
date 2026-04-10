@@ -1,3 +1,5 @@
+Grafana 模板: https://grafana.com/grafana/dashboards/25143-home-lab-infrastructure57/
+
 # HomeLab Report
 
 从 Prometheus 和 InfluxDB 收集 HomeLab 监控数据，生成每日运行报告。
@@ -31,10 +33,10 @@ cp .env.example .env
 
 ```env
 # Prometheus
-PROMETHEUS_URL=http://192.168.xxx.xxx:9090
+PROMETHEUS_URL=http://192.168.123.128:9090
 
 # InfluxDB
-INFLUXDB_URL=http://192.168.xxx.xxx:8086/
+INFLUXDB_URL=http://192.168.123.128:8086/
 INFLUXDB_TOKEN=your_token_here
 INFLUXDB_ORG=proxmox
 ```
@@ -60,7 +62,3 @@ python generate_report.py         # 生成完整报告
 python ptest.py   # 测试 Prometheus 连接
 python itest.py   # 测试 InfluxDB 连接
 ```
-
-## 安全说明
-
-`.env` 文件包含敏感信息，已添加到 `.gitignore`，请勿提交到版本控制。
